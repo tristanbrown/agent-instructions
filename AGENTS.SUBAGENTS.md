@@ -53,7 +53,7 @@
 
 - **Cost-saving delegation:** Use `gpt-6-luna` with `max` reasoning effort.
 - **Independent second opinion:** Use `gpt-6-luna` with `max` reasoning effort.
-- **Independent third opinion:** Use `gpt-6.1-sol` with `xhigh` reasoning effort.
+- **Independent third opinion:** Use `gpt-6.2-sol` with `xhigh` reasoning effort.
 - **Parallel implementation attempts:** Prefer `gpt-6-luna` with `max` reasoning effort.
 
 ---
