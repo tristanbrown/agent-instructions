@@ -1,6 +1,11 @@
 # AGENTS.md
 
-Before doing any work, follow the applicable instructions below.
+Before doing any work, read and follow these instructions in full:
 
-- If `.agents/AGENTS.GLOBAL.md` exists, read it in full and follow its routing and precedence instructions.
-- Otherwise, read and follow `AGENTS.PROJECT.md` in full. If `AGENTS.LOCAL.md` exists, read and follow it as well. Local rules take precedence over conflicting project rules.
+1. `.agents/AGENTS.GLOBAL.md`, if present, including its routing instructions.
+2. `AGENTS.PROJECT.md` for project-specific rules.
+3. `AGENTS.LOCAL.md`, if present, for workspace-specific rules.
+
+Apply all applicable instructions. Resolve conflicts according to
+`.agents/AGENTS.GLOBAL.md` when present. Otherwise, `AGENTS.LOCAL.md`
+takes precedence over `AGENTS.PROJECT.md` only where they directly conflict.
