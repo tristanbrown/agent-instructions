@@ -1,32 +1,48 @@
 # Agent Instructions – Usage Guide
 [//]: # (DO NOT EDIT LOCALLY — this file is maintained in the agent-instructions repo and synced.)
 
-This repo holds reusable, layered instructions for AI agents.
-`AGENTS.GLOBAL.md` routes agents to the appropriate topic-specific files.
+Keep `AGENTS.md` and `AGENTS.PROJECT.md` under version control in the project repository. Choose how to install the shared instructions in `.agents/`.
 
-## Repository Setup
+- [Git subtree](#git-subtree) shares the instructions with everyone who clones the project.
+- [Independent clone](#independent-clone) keeps `.agents/` local to your workspace.
 
-Choose one method for `.agents/` and run the commands from the project root.
+Run all commands from the project root.
 
-### Shared instructions (Git subtree)
+## Configure `.gitignore`
 
-Use a subtree to include the instructions in the project repository.
+For **both methods**, add this rule to the project's root `.gitignore` before creating `AGENTS.LOCAL.md`.
+
+    /AGENTS.LOCAL.md
+
+For an **independent clone**, also add this rule before setup.
+
+    /.agents/
+
+Ignore rules have no effect on tracked files. Verify that Git ignores `AGENTS.LOCAL.md` and that the project doesn't already track it.
+
+    git check-ignore -v --no-index AGENTS.LOCAL.md
+    git ls-files -- AGENTS.LOCAL.md
+
+The first command should show the matching rule. The second must produce no output.
+
+## Git subtree
+
+**Install**
 
     git remote add agent-instructions git@github.com:tristanbrown/agent-instructions.git
     git fetch agent-instructions
     git subtree add --prefix=.agents agent-instructions main --squash
 
-### Local-only instructions (independent clone)
+**Update**
 
-To keep the instructions out of the project's remote, add these rules to the project's root `.gitignore` before setup.
+    git fetch agent-instructions
+    git subtree pull --prefix=.agents agent-instructions main --squash
 
-    /.agents/
-    /AGENTS.md
-    /AGENTS.PROJECT.md
+## Independent clone
 
-Ignore rules do not affect files Git already tracks. If you're switching from a subtree, remove it from the parent repository before cloning.
+**Install**
 
-Clone the instructions into a new or empty `.agents/` directory.
+Clone into a new or empty `.agents/` directory. If you're switching from a subtree, remove it from the parent repository first.
 
     git clone git@github.com:tristanbrown/agent-instructions.git .agents
 
@@ -34,37 +50,17 @@ If the parent repository has an `agent-instructions` remote you no longer need, 
 
     git remote remove agent-instructions
 
-### Project instruction files
+**Update**
 
-For either method, copy only the missing starter files to the project root and customize `AGENTS.PROJECT.md`.
+    git -C .agents pull --ff-only
+
+## Set up project instructions
+
+Codex doesn't load the starter templates under their original filenames. After either installation, copy only the files missing from the project root.
 
     cp .agents/templates/root-agents.template.md AGENTS.md
     cp .agents/templates/project-agents.template.md AGENTS.PROJECT.md
 
-Before creating `AGENTS.LOCAL.md`, add this root-anchored rule to the project's root `.gitignore`:
-
-    /AGENTS.LOCAL.md
-
-Verify that the rule applies and that `AGENTS.LOCAL.md` is not already tracked:
-
-    git check-ignore -v --no-index AGENTS.LOCAL.md
-    git ls-files -- AGENTS.LOCAL.md
-
-The second command must produce no output.
-
-## Update in an existing project
-
-### Git subtree
-
-    git fetch agent-instructions
-    git subtree pull --prefix=.agents agent-instructions main --squash
-
-### Independent clone
-
-    git -C .agents pull --ff-only
-
-## Notes
-- Projects also define `AGENTS.PROJECT.md` for repo-specific rules.  
-- The root `AGENTS.md` is only a portable hook to `.agents/AGENTS.GLOBAL.md`.
-- `AGENTS.GLOBAL.md` owns routing and precedence. It always routes agents through the project's `AGENTS.PROJECT.md` and optional `AGENTS.LOCAL.md`.
-- Files under `.agents/templates/` are inactive templates. Codex does not recognize their template filenames as project instruction files by default.
+- If you already have an `AGENTS.md`, check that it routes agents to `.agents/AGENTS.GLOBAL.md` when present and falls back to `AGENTS.PROJECT.md` and optional `AGENTS.LOCAL.md` otherwise.
+- Customize `AGENTS.PROJECT.md` with project-specific rules.
+- Optionally, create `AGENTS.LOCAL.md` for rules specific to your workspace.
